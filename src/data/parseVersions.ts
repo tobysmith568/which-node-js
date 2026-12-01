@@ -1,6 +1,8 @@
 import { z } from "zod";
 import { NodeJsVersion } from "./NodeJsVersion";
 
+const optionalDate = z.date().optional();
+
 const dateSchema = z.preprocess(arg => {
   if (arg === null) {
     return null;
@@ -11,7 +13,7 @@ const dateSchema = z.preprocess(arg => {
   }
 
   return undefined;
-}, z.date().optional());
+}, optionalDate);
 
 const versionNameValidator = z.string().min(1);
 

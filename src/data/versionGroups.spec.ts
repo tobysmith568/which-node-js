@@ -6,10 +6,15 @@ import {
   getWebsiteServiceMakerVersions
 } from "./versionGroups";
 
-const fakeNow = new Date(Date.UTC(2026, 5, 1, 12));
+const fakeNowTimestamp = Date.UTC(2026, 5, 1, 12);
 
-const past = new Date(Date.UTC(2025, 0, 1));
-const future = new Date(Date.UTC(2027, 0, 1));
+const fakeNow = new Date(fakeNowTimestamp);
+
+const pastTimestamp = Date.UTC(2025, 0, 1);
+
+const past = new Date(pastTimestamp);
+const futureTimestamp = Date.UTC(2027, 0, 1);
+const future = new Date(futureTimestamp);
 
 // Newest first, as getVersions returns them
 const current = new NodeJsVersion("current", undefined, past, future, future, future);
@@ -35,8 +40,11 @@ describe("versionGroups", () => {
 
       const result = getLibraryMaintainerVersions(versions);
 
-      expect(names(result.use)).toEqual(["current"]);
-      expect(names(result.alsoTestAgainst)).toEqual(["activeLts", "maintenance"]);
+      const useNames = names(result.use);
+
+      expect(useNames).toEqual(["current"]);
+      const alsoTestAgainstNames = names(result.alsoTestAgainst);
+      expect(alsoTestAgainstNames).toEqual(["activeLts", "maintenance"]);
     });
 
     it("should fall back to the first version to test against when there is no current version", () => {
@@ -44,7 +52,9 @@ describe("versionGroups", () => {
 
       const result = getLibraryMaintainerVersions(versions);
 
-      expect(names(result.use)).toEqual(["activeLts"]);
+      const useNames = names(result.use);
+
+      expect(useNames).toEqual(["activeLts"]);
     });
 
     it("should use nothing when no version is suitable", () => {
@@ -63,8 +73,11 @@ describe("versionGroups", () => {
 
       const result = getWebsiteServiceMakerVersions(versions);
 
-      expect(names(result.use)).toEqual(["activeLts"]);
-      expect(names(result.alsoOk)).toEqual(["maintenance"]);
+      const useNames = names(result.use);
+
+      expect(useNames).toEqual(["activeLts"]);
+      const alsoOkNames = names(result.alsoOk);
+      expect(alsoOkNames).toEqual(["maintenance"]);
     });
 
     it("should fall back to the first ok version when no version is LTS", () => {
@@ -83,7 +96,9 @@ describe("versionGroups", () => {
 
       const result = getOutOfSupportVersions(versions);
 
-      expect(names(result)).toEqual(["endOfLife"]);
+      const resultNames = names(result);
+
+      expect(resultNames).toEqual(["endOfLife"]);
     });
   });
 });
