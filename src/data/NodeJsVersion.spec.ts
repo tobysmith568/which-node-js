@@ -1,10 +1,15 @@
 import { afterAll, beforeAll, describe, expect, it, setSystemTime } from "bun:test";
 import { NodeJsVersion } from "./NodeJsVersion";
 
-const fakeNow = new Date(Date.UTC(2026, 5, 1, 12));
+const fakeNowTimestamp = Date.UTC(2026, 5, 1, 12);
 
-const past = new Date(Date.UTC(2025, 0, 1));
-const future = new Date(Date.UTC(2027, 0, 1));
+const fakeNow = new Date(fakeNowTimestamp);
+
+const pastTimestamp = Date.UTC(2025, 0, 1);
+
+const past = new Date(pastTimestamp);
+const futureTimestamp = Date.UTC(2027, 0, 1);
+const future = new Date(futureTimestamp);
 
 interface Phases {
   start?: Date;
@@ -29,17 +34,25 @@ describe("NodeJsVersion", () => {
     const version = createVersion({ start: future, lts: future, maintenance: future, end: future });
 
     it("should be not yet current and not yet out of support", () => {
-      expect(version.notYetCurrent()).toBe(true);
-      expect(version.hasStartedBeingCurrent()).toBe(false);
-      expect(version.notYetOutOfSupport()).toBe(true);
-      expect(version.isOutOfSupport()).toBe(false);
+      const notYetCurrentResult = version.notYetCurrent();
+      expect(notYetCurrentResult).toBe(true);
+      const hasStartedBeingCurrentResult = version.hasStartedBeingCurrent();
+      expect(hasStartedBeingCurrentResult).toBe(false);
+      const notYetOutOfSupportResult = version.notYetOutOfSupport();
+      expect(notYetOutOfSupportResult).toBe(true);
+      const isOutOfSupportResult = version.isOutOfSupport();
+      expect(isOutOfSupportResult).toBe(false);
     });
 
     it("should not be recommended for anything", () => {
-      expect(version.shouldBeUsedForLibraries()).toBe(false);
-      expect(version.shouldBeUsedForLibraryTests()).toBe(false);
-      expect(version.shouldBeUsedForWebsites()).toBe(false);
-      expect(version.canBeUsedForWebsites()).toBe(false);
+      const shouldBeUsedForLibrariesResult = version.shouldBeUsedForLibraries();
+      expect(shouldBeUsedForLibrariesResult).toBe(false);
+      const shouldBeUsedForLibraryTestsResult = version.shouldBeUsedForLibraryTests();
+      expect(shouldBeUsedForLibraryTestsResult).toBe(false);
+      const shouldBeUsedForWebsitesResult = version.shouldBeUsedForWebsites();
+      expect(shouldBeUsedForWebsitesResult).toBe(false);
+      const canBeUsedForWebsitesResult = version.canBeUsedForWebsites();
+      expect(canBeUsedForWebsitesResult).toBe(false);
     });
   });
 
@@ -47,10 +60,14 @@ describe("NodeJsVersion", () => {
     const version = createVersion({ start: past, lts: future, maintenance: future, end: future });
 
     it("should be used for libraries only", () => {
-      expect(version.shouldBeUsedForLibraries()).toBe(true);
-      expect(version.shouldBeUsedForLibraryTests()).toBe(false);
-      expect(version.shouldBeUsedForWebsites()).toBe(false);
-      expect(version.canBeUsedForWebsites()).toBe(false);
+      const shouldBeUsedForLibrariesResult = version.shouldBeUsedForLibraries();
+      expect(shouldBeUsedForLibrariesResult).toBe(true);
+      const shouldBeUsedForLibraryTestsResult = version.shouldBeUsedForLibraryTests();
+      expect(shouldBeUsedForLibraryTestsResult).toBe(false);
+      const shouldBeUsedForWebsitesResult = version.shouldBeUsedForWebsites();
+      expect(shouldBeUsedForWebsitesResult).toBe(false);
+      const canBeUsedForWebsitesResult = version.canBeUsedForWebsites();
+      expect(canBeUsedForWebsitesResult).toBe(false);
     });
   });
 
@@ -58,15 +75,21 @@ describe("NodeJsVersion", () => {
     const version = createVersion({ start: past, end: future });
 
     it("should not yet be LTS or maintenance", () => {
-      expect(version.notYetLts()).toBe(true);
-      expect(version.notYetMaintenance()).toBe(true);
+      const notYetLtsResult = version.notYetLts();
+      expect(notYetLtsResult).toBe(true);
+      const notYetMaintenanceResult = version.notYetMaintenance();
+      expect(notYetMaintenanceResult).toBe(true);
     });
 
     it("should be used for libraries only", () => {
-      expect(version.shouldBeUsedForLibraries()).toBe(true);
-      expect(version.shouldBeUsedForLibraryTests()).toBe(false);
-      expect(version.shouldBeUsedForWebsites()).toBe(false);
-      expect(version.canBeUsedForWebsites()).toBe(false);
+      const shouldBeUsedForLibrariesResult = version.shouldBeUsedForLibraries();
+      expect(shouldBeUsedForLibrariesResult).toBe(true);
+      const shouldBeUsedForLibraryTestsResult = version.shouldBeUsedForLibraryTests();
+      expect(shouldBeUsedForLibraryTestsResult).toBe(false);
+      const shouldBeUsedForWebsitesResult = version.shouldBeUsedForWebsites();
+      expect(shouldBeUsedForWebsitesResult).toBe(false);
+      const canBeUsedForWebsitesResult = version.canBeUsedForWebsites();
+      expect(canBeUsedForWebsitesResult).toBe(false);
     });
   });
 
@@ -74,18 +97,24 @@ describe("NodeJsVersion", () => {
     const version = createVersion({ start: past, lts: past, maintenance: future, end: future });
 
     it("should have started being LTS", () => {
-      expect(version.hasStartedBeingLts()).toBe(true);
-      expect(version.notYetLts()).toBe(false);
+      const hasStartedBeingLtsResult = version.hasStartedBeingLts();
+      expect(hasStartedBeingLtsResult).toBe(true);
+      const notYetLtsResult = version.notYetLts();
+      expect(notYetLtsResult).toBe(false);
     });
 
     it("should be used for websites and library tests, but not libraries", () => {
-      expect(version.shouldBeUsedForLibraries()).toBe(false);
-      expect(version.shouldBeUsedForLibraryTests()).toBe(true);
-      expect(version.shouldBeUsedForWebsites()).toBe(true);
+      const shouldBeUsedForLibrariesResult = version.shouldBeUsedForLibraries();
+      expect(shouldBeUsedForLibrariesResult).toBe(false);
+      const shouldBeUsedForLibraryTestsResult = version.shouldBeUsedForLibraryTests();
+      expect(shouldBeUsedForLibraryTestsResult).toBe(true);
+      const shouldBeUsedForWebsitesResult = version.shouldBeUsedForWebsites();
+      expect(shouldBeUsedForWebsitesResult).toBe(true);
     });
 
     it("should not be merely 'ok' for websites until it enters maintenance", () => {
-      expect(version.canBeUsedForWebsites()).toBe(false);
+      const canBeUsedForWebsitesResult = version.canBeUsedForWebsites();
+      expect(canBeUsedForWebsitesResult).toBe(false);
     });
   });
 
@@ -93,14 +122,19 @@ describe("NodeJsVersion", () => {
     const version = createVersion({ start: past, lts: past, maintenance: past, end: future });
 
     it("should have started being maintenance", () => {
-      expect(version.hasStartedBeingMaintenance()).toBe(true);
-      expect(version.notYetMaintenance()).toBe(false);
+      const hasStartedBeingMaintenanceResult = version.hasStartedBeingMaintenance();
+      expect(hasStartedBeingMaintenanceResult).toBe(true);
+      const notYetMaintenanceResult = version.notYetMaintenance();
+      expect(notYetMaintenanceResult).toBe(false);
     });
 
     it("should be ok for websites and used for library tests", () => {
-      expect(version.canBeUsedForWebsites()).toBe(true);
-      expect(version.shouldBeUsedForLibraryTests()).toBe(true);
-      expect(version.shouldBeUsedForLibraries()).toBe(false);
+      const canBeUsedForWebsitesResult = version.canBeUsedForWebsites();
+      expect(canBeUsedForWebsitesResult).toBe(true);
+      const shouldBeUsedForLibraryTestsResult = version.shouldBeUsedForLibraryTests();
+      expect(shouldBeUsedForLibraryTestsResult).toBe(true);
+      const shouldBeUsedForLibrariesResult = version.shouldBeUsedForLibraries();
+      expect(shouldBeUsedForLibrariesResult).toBe(false);
     });
   });
 
@@ -108,15 +142,21 @@ describe("NodeJsVersion", () => {
     const version = createVersion({ start: past, lts: past, maintenance: past, end: past });
 
     it("should be out of support", () => {
-      expect(version.isOutOfSupport()).toBe(true);
-      expect(version.notYetOutOfSupport()).toBe(false);
+      const isOutOfSupportResult = version.isOutOfSupport();
+      expect(isOutOfSupportResult).toBe(true);
+      const notYetOutOfSupportResult = version.notYetOutOfSupport();
+      expect(notYetOutOfSupportResult).toBe(false);
     });
 
     it("should not be recommended for anything", () => {
-      expect(version.shouldBeUsedForLibraries()).toBe(false);
-      expect(version.shouldBeUsedForLibraryTests()).toBe(false);
-      expect(version.shouldBeUsedForWebsites()).toBe(false);
-      expect(version.canBeUsedForWebsites()).toBe(false);
+      const shouldBeUsedForLibrariesResult = version.shouldBeUsedForLibraries();
+      expect(shouldBeUsedForLibrariesResult).toBe(false);
+      const shouldBeUsedForLibraryTestsResult = version.shouldBeUsedForLibraryTests();
+      expect(shouldBeUsedForLibraryTestsResult).toBe(false);
+      const shouldBeUsedForWebsitesResult = version.shouldBeUsedForWebsites();
+      expect(shouldBeUsedForWebsitesResult).toBe(false);
+      const canBeUsedForWebsitesResult = version.canBeUsedForWebsites();
+      expect(canBeUsedForWebsitesResult).toBe(false);
     });
   });
 
@@ -124,8 +164,10 @@ describe("NodeJsVersion", () => {
     const version = createVersion({ start: past });
 
     it("should be neither out of support nor not yet out of support", () => {
-      expect(version.isOutOfSupport()).toBe(false);
-      expect(version.notYetOutOfSupport()).toBe(false);
+      const isOutOfSupportResult = version.isOutOfSupport();
+      expect(isOutOfSupportResult).toBe(false);
+      const notYetOutOfSupportResult = version.notYetOutOfSupport();
+      expect(notYetOutOfSupportResult).toBe(false);
     });
   });
 });

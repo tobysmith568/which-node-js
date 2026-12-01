@@ -16,7 +16,9 @@ describe("parseVersions", () => {
 
     const result = parseVersions(body);
 
-    expect(result.map(v => v.version)).toEqual(["v1", "v2"]);
+    const versionNames = result.map(v => v.version);
+
+    expect(versionNames).toEqual(["v1", "v2"]);
   });
 
   it("should parse every date and the codename", () => {

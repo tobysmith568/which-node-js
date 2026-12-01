@@ -1,8 +1,11 @@
 import { afterAll, beforeAll, describe, expect, it, setSystemTime } from "bun:test";
 import { isInTheFuture, isInThePast } from "./dateUtils";
 
-const fakeNow = new Date(Date.UTC(2022, 7, 26, 1, 2, 3));
-const fakeLastMidnight = new Date(Date.UTC(2022, 7, 26, 0, 0, 0));
+const fakeNowTimestamp = Date.UTC(2022, 7, 26, 1, 2, 3);
+
+const fakeNow = new Date(fakeNowTimestamp);
+const fakeLastMidnightTimestamp = Date.UTC(2022, 7, 26, 0, 0, 0);
+const fakeLastMidnight = new Date(fakeLastMidnightTimestamp);
 
 const oneSecondInMs = 1000;
 
