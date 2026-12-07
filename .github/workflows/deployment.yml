@@ -30,20 +30,16 @@ jobs:
       contents: read
       security-events: write
 
-  deploy:
-    name: Deploy
+  # Uploading the Pages artifact is its own job so that it is not repeated when
+  # only the deploy job is re-run, which would leave two "github-pages"
+  # artifacts on the run and make the deploy fail. The job boundary also gives
+  # the artifacts API time to list the upload before the deploy asks for it.
+  package:
+    name: Package
     runs-on: ubuntu-latest
     timeout-minutes: 5
     needs:
       - integration
-
-    permissions:
-      pages: write
-      id-token: write
-
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Download Build
@@ -57,6 +53,22 @@ jobs:
         with:
           path: ./dist
 
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs:
+      - package
+
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
