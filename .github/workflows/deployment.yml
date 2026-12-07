@@ -30,10 +30,6 @@ jobs:
       contents: read
       security-events: write
 
-  # Uploading the Pages artifact is its own job so that it is not repeated when
-  # only the deploy job is re-run, which would leave two "github-pages"
-  # artifacts on the run and make the deploy fail. The job boundary also gives
-  # the artifacts API time to list the upload before the deploy asks for it.
   package:
     name: Package
     runs-on: ubuntu-latest
