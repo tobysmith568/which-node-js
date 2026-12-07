@@ -30,20 +30,12 @@ jobs:
       contents: read
       security-events: write
 
-  deploy:
-    name: Deploy
+  package:
+    name: Package
     runs-on: ubuntu-latest
     timeout-minutes: 5
     needs:
       - integration
-
-    permissions:
-      pages: write
-      id-token: write
-
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Download Build
@@ -57,6 +49,22 @@ jobs:
         with:
           path: ./dist
 
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs:
+      - package
+
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
