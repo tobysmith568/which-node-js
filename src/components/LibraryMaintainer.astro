@@ -18,12 +18,10 @@ const { use, alsoTestAgainst } = getLibraryMaintainerVersions(versions);
 
 <NodeVersions versions={use} until="lts" />
 
-{
-  alsoTestAgainst.length > 0 && (
-    <>
-      <h4>But also run your tests against</h4>
+{alsoTestAgainst.length > 0 && (
+  <>
+    <h4>But also run your tests against</h4>
 
-      <NodeVersions versions={alsoTestAgainst} until="end" separatorText="and" />
-    </>
-  )
-}
+    <NodeVersions versions={alsoTestAgainst} until="end" separatorText="and" />
+  </>
+)}

@@ -14,6 +14,8 @@ const menuItems = [
 
 <footer>
   <HorizontalMenu label="Footer" {menuItems} />
+  {/* Line breaks inside a <Link> are rendered as spaces, so keep the link text tight */}
+  {/* prettier-ignore */}
   <p>
     This website is unofficial. It is not related to, or endorsed by,{" "}
     <Link href="https://nodejs.org" newTab>Node.js</Link>{" "}
@@ -23,8 +25,8 @@ const menuItems = [
     This website does not contain legal or security-related advice.
   </p>
   <p>
-    Made by <Link href="https://tobysmith.uk">Toby Smith</Link> with <span class="heart">❤</span> for
-    Node.js and open-source!
+    Made by <Link href="https://tobysmith.uk">Toby Smith</Link> with <span class="heart">❤</span>{" "}
+    for Node.js and open-source!
   </p>
 </footer>
 
