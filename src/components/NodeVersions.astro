@@ -13,18 +13,16 @@ const { versions, until, separatorText } = Astro.props;
 const lastIndex = versions.length - 1;
 ---
 
-{
-  versions.length === 0 ? (
-    <div>unknown</div>
-  ) : (
-    versions.map((v, i) => (
-      <>
-        {versions.length > 1 && <div class="separator">{i === lastIndex && separatorText}</div>}
-        <NodeVersion version={v.version} codename={v.codename} until={v[until]} />
-      </>
-    ))
-  )
-}
+{versions.length === 0 ? (
+  <div>unknown</div>
+) : (
+  versions.map((v, i) => (
+    <>
+      {versions.length > 1 && <div class="separator">{i === lastIndex && separatorText}</div>}
+      <NodeVersion version={v.version} codename={v.codename} until={v[until]} />
+    </>
+  ))
+)}
 
 <style>
   .separator {

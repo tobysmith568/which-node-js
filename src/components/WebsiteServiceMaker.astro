@@ -18,12 +18,10 @@ const { use, alsoOk } = getWebsiteServiceMakerVersions(versions);
 
 <NodeVersions versions={use} until="maintenance" />
 
-{
-  alsoOk.length > 0 && (
-    <>
-      <h4>But it's OK if you use</h4>
+{alsoOk.length > 0 && (
+  <>
+    <h4>But it's OK if you use</h4>
 
-      <NodeVersions versions={alsoOk} until="end" separatorText="or" />
-    </>
-  )
-}
+    <NodeVersions versions={alsoOk} until="end" separatorText="or" />
+  </>
+)}

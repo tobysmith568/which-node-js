@@ -17,15 +17,13 @@ const { label, menuItems } = Astro.props;
 
 <nav aria-label={label}>
   <ul>
-    {
-      menuItems.map(({ name, href, newTab }) => (
-        <li>
-          <Link {href} {newTab}>
-            {name}
-          </Link>
-        </li>
-      ))
-    }
+    {menuItems.map(({ name, href, newTab }) => (
+      <li>
+        <Link {href} {newTab}>
+          {name}
+        </Link>
+      </li>
+    ))}
   </ul>
 </nav>
 

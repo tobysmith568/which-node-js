@@ -16,6 +16,8 @@ const licenses = await getProjectLicenses("./package.json");
   <DocumentPage>
     <h1>Third-Party Licenses</h1>
     <h3>This page lists all of the third-party licenses used by this website</h3>
+    {/* Line breaks inside a <Link> are rendered as spaces, so keep the link text tight */}
+    {/* prettier-ignore */}
     <h4>
       This page was generated using the{" "}
       <Link
@@ -25,27 +27,25 @@ const licenses = await getProjectLicenses("./package.json");
         hoverColor="#000">generate-license-file npm package</Link
       >.
     </h4>
-    {
-      licenses.map(license => (
-        <>
-          <p>The following npm packages may be included in this website:</p>
-          <ul>
-            {license.dependencies.map(dependency => (
-              <li>
-                <Link href={getPackageUrl(dependency)} newTab color="#000" hoverColor="#000">
-                  {dependency}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <p>These packages contains the following license and notice below:</p>
-          <p class="license">{license.content}</p>
-          <br />
-          <hr />
-          <br />
-        </>
-      ))
-    }
+    {licenses.map(license => (
+      <>
+        <p>The following npm packages may be included in this website:</p>
+        <ul>
+          {license.dependencies.map(dependency => (
+            <li>
+              <Link href={getPackageUrl(dependency)} newTab color="#000" hoverColor="#000">
+                {dependency}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p>These packages contains the following license and notice below:</p>
+        <p class="license">{license.content}</p>
+        <br />
+        <hr />
+        <br />
+      </>
+    ))}
   </DocumentPage>
 </Layout>
 

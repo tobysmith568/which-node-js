@@ -14,12 +14,13 @@ const untilStatus = getUntilStatus(until);
 ---
 
 <div>
-  {version}{codename && <> ({codename})</>}{untilStatus === "tbc" && <span> until TBC</span>}{
-    until && untilStatus === "upcoming" && (
-      <>
-        {" "}
-        until <FormattedDate date={until} />
-      </>
-    )
-  }
+  {version}
+  {codename && <> ({codename})</>}
+  {untilStatus === "tbc" && <span> until TBC</span>}
+  {until && untilStatus === "upcoming" && (
+    <>
+      {" "}
+      until <FormattedDate date={until} />
+    </>
+  )}
 </div>
